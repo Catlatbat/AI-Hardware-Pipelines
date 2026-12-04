@@ -1,0 +1,28 @@
+
+Bryant, Marissa
+
+Bryant, Marissa
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  if (Serial.available()) {
+    String message = Serial.readStringUntil('\n');
+    message.trim();
+
+    if (message == "on") {
+      digitalWrite(LED_BUILTIN, HIGH);
+    }
+
+    if (message == "blink") {
+      for (int i = 0; i < 5; i++) {
+        digitalWrite(LED_BUILTIN, HIGH);
+        delay(250);
+        digitalWrite(LED_BUILTIN, LOW);
+        delay(250);
+      }
+    }
+  }
+}
